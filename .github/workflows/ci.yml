@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Test and build without Firebase configuration
         run: ./gradlew --stacktrace :composeApp:testDebugUnitTest :composeApp:assembleDebug
       - uses: actions/upload-artifact@v4
@@ -42,7 +42,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Build for the simulator without signing
         working-directory: iosApp
         run: |
