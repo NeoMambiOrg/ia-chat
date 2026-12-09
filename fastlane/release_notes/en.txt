@@ -1,3 +1,4 @@
-- Models now come from Neo Mambí's model server: they arrive in verified blocks, a download continues where it stopped and updates only fetch what changed.
+- Models now come from Neo Mambí's model server: they arrive in verified blocks and a download continues where it stopped.
 - If the server does not answer, the app uses Neo Mambí's storage and, as a last resort, Hugging Face; the file is always checked before use.
 - New "Model source" section in Settings.
+- IA Chat is now free software (Apache-2.0), with its source code published and an updated licences list.

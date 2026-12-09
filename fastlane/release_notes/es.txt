@@ -1,3 +1,4 @@
-- Los modelos se descargan del servidor de modelos de Neo Mambí: llegan en bloques verificados, la descarga sigue donde se cortó y las actualizaciones solo bajan lo que cambió.
+- Los modelos se descargan del servidor de modelos de Neo Mambí: llegan en bloques verificados y la descarga sigue donde se cortó.
 - Si el servidor no responde, la app usa el almacenamiento de Neo Mambí y, como último recurso, Hugging Face; el archivo siempre se comprueba antes de usarlo.
 - Nueva sección «Origen de los modelos» en Ajustes.
+- IA Chat ahora es software libre (Apache-2.0), con su código publicado y la lista de licencias actualizada.
