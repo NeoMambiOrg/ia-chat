@@ -31,7 +31,7 @@ import com.neomambi.iachat.data.db.entities.PromptsEntity
         CatalogModelEntity::class,
         PromptsEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
 )
 @ConstructedBy(AppDatabaseConstructor::class)

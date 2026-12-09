@@ -13,6 +13,7 @@ actual fun roomDatabaseBuilder(): RoomDatabase.Builder<AppDatabase> =
     // Documents (which is shared so the user can drop model files in).
     Room.databaseBuilder<AppDatabase>(name = "${IosFiles.appSupportDir}/iachat.db")
         .setDriver(BundledSQLiteDriver())
+        .addMigrations(*ALL_MIGRATIONS)
         // Same policy as Android: no migrations shipped yet, the catalog is
         // reseeded on start.
         .fallbackToDestructiveMigration(dropAllTables = true)

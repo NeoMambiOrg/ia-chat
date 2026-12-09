@@ -39,10 +39,11 @@ firebase-crashlytics-gradle = "3.0.8"
 googleServices = "4.5.0"
 firebase-bom = "35.0.2"
 aboutLibraries = "15.3.0"
-freedomOfflineAi = "0.1.0"
+freedomOfflineAi = "0.2.0"
 
 [libraries]
 freedom-offline-ai = { module = "com.neomambi.freedom:offline-ai", version.ref = "freedomOfflineAi" }
+freedom-offline-ai-cavs = { module = "com.neomambi.freedom:offline-ai-cavs", version.ref = "freedomOfflineAi" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 junit = { module = "junit:junit", version.ref = "junit" }

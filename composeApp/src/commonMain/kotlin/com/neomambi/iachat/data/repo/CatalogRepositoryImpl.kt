@@ -5,6 +5,7 @@ package com.neomambi.iachat.data.repo
 
 import com.neomambi.iachat.data.db.dao.CatalogModelDao
 import com.neomambi.iachat.data.db.entities.CatalogModelEntity
+import com.neomambi.iachat.data.remote.dto.CatalogCavsDto
 import com.neomambi.iachat.data.remote.dto.CatalogModelDto
 import com.neomambi.iachat.data.remote.dto.DefaultConfigDto
 import com.neomambi.iachat.data.remote.dto.ModelManifestDto
@@ -72,6 +73,9 @@ private fun CatalogModelDto.toEntity(json: Json, lastSyncedAt: Long): CatalogMod
         taskTypesJson = json.encodeToString(taskTypes),
         bestForTaskTypesJson = json.encodeToString(bestForTaskTypes),
         lastSyncedAt = lastSyncedAt,
+        sha256 = sha256,
+        directUrl = directUrl,
+        cavsJson = cavs?.let { json.encodeToString(CatalogCavsDto.serializer(), it) },
     )
 
 private fun CatalogModelEntity.toDto(json: Json): CatalogModelDto =
@@ -98,4 +102,7 @@ private fun CatalogModelEntity.toDto(json: Json): CatalogModelDto =
         bestForTaskTypes = runCatching {
             json.decodeFromString<List<String>>(bestForTaskTypesJson)
         }.getOrDefault(emptyList()),
+        sha256 = sha256,
+        directUrl = directUrl,
+        cavs = cavsJson?.let { runCatching { json.decodeFromString(CatalogCavsDto.serializer(), it) }.getOrNull() },
     )

@@ -56,6 +56,10 @@ kotlin {
 
     sourceSets {
         androidMain.dependencies {
+            // Pulls models from the CAVS DB model hub (prebuilt native client,
+            // found by the SDK through ServiceLoader). Without it the SDK
+            // downloads over plain HTTPS.
+            implementation(libs.freedom.offline.ai.cavs)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.core.ktx)
@@ -155,8 +159,8 @@ android {
         applicationId = "com.neomambi.iachat"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 12
-        versionName = "1.4.0"
+        versionCode = 13
+        versionName = "1.5.0"
         ndk {
             // Drop x86 / x86_64 — Chromebook + emulator only, never seen on a
             // real Cuban handset. Keep arm64-v8a (modern 64-bit) and
