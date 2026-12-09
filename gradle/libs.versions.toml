@@ -18,7 +18,7 @@ material3 = "1.13.0"
 
 # Added for the IA chat app
 kotlinxCoroutines = "1.11.0"
-kotlinxSerialization = "1.11.0"
+kotlinxSerialization = "1.13.0"
 kotlinxDatetime = "0.8.0"
 ktor = "3.6.2"
 koin = "4.2.2"
