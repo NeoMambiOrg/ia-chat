@@ -1,0 +1,102 @@
+================================================================
+ NEO MAMBÍ IA CHAT — Descripción para Google Play
+================================================================
+
+
+────────────────────────────────────────────────────────────────
+ TÍTULO (max 30 caracteres)
+────────────────────────────────────────────────────────────────
+
+Neo Mambí IA Chat
+
+
+────────────────────────────────────────────────────────────────
+ DESCRIPCIÓN CORTA (max 80 caracteres)
+────────────────────────────────────────────────────────────────
+
+Inteligencia artificial sin internet, hecha para la comunidad cubana.
+
+
+────────────────────────────────────────────────────────────────
+ DESCRIPCIÓN LARGA (max 4000 caracteres)
+────────────────────────────────────────────────────────────────
+
+Neo Mambí IA Chat pone la inteligencia artificial al alcance de la comunidad cubana, directamente en tu teléfono y sin depender de una conexión a internet permanente.
+
+Sabemos lo que cuesta usar herramientas de IA en Cuba: el costo de los datos, las conexiones lentas, las páginas bloqueadas, el wifi de parques que va y viene. Neo Mambí nace para que eso deje de ser un problema. Descargás un modelo una sola vez, y a partir de ahí podés conversar con la IA todas las veces que quieras desde cualquier lugar de la isla, aunque no tengas señal.
+
+
+QUÉ PODÉS HACER
+
+— Conversar en español con un asistente de IA sobre lo que necesites: estudios, trabajo, redacción, programación, traducciones, ideas, dudas del día a día.
+— Subir documentos, PDFs e imágenes y pedirle al modelo que te ayude con ellos.
+— Mantener varias conversaciones en paralelo, organizadas y guardadas en tu teléfono.
+— Exportar y compartir conversaciones como archivos .nmiac con familia, amigos o compañeros de estudio.
+— Importar conversaciones que otra persona te haya enviado.
+— Elegir entre varios modelos de IA: unos más livianos y rápidos, otros más capaces, según lo que tu teléfono soporte.
+
+
+TU PRIVACIDAD ES TOTAL
+
+Una vez descargado el modelo, toda la inteligencia funciona dentro de tu dispositivo. Tus preguntas, tus respuestas y tus archivos no se envían a ningún servidor externo. Lo que escribís en Neo Mambí se queda en Neo Mambí.
+
+
+PENSADA PARA EL CONTEXTO CUBANO
+
+Cada decisión del diseño tiene en mente las realidades de quien usa la app desde Cuba:
+
+— Después de la descarga inicial del modelo, el chat funciona sin datos móviles y sin wifi.
+— Vos elegís dónde se guardan los modelos y cuáles mantener instalados.
+— Podés borrar modelos que no usás para recuperar almacenamiento.
+— Modo claro y modo oscuro, sin distracciones.
+— Interfaz limpia, en español, sin anuncios.
+
+
+CARACTERÍSTICAS PRINCIPALES
+
+— Catálogo de modelos actualizable: cuando hay nuevos modelos disponibles, los ves en la app.
+— Soporte CPU y GPU: la app aprovecha lo mejor que tu teléfono ofrece.
+— Estadísticas por respuesta (velocidad, tokens generados, tiempo de respuesta) para que entiendas cómo rinde la IA en tu dispositivo.
+— Historial completo de conversaciones, búsqueda y archivado.
+— Configuración avanzada de parámetros del modelo (temperatura, longitud, etc.) para usuarios curiosos.
+— Backup y restauración mediante archivos .nmiac.
+
+
+PARA QUIÉN ES
+
+Para estudiantes que quieren un apoyo en sus tareas. Para profesionales que necesitan redactar, traducir o resumir documentos. Para programadores que quieren consultar dudas técnicas. Para emprendedores que necesitan ideas. Para cualquier cubano con curiosidad por la inteligencia artificial y que no quiere quedarse afuera de esta tecnología.
+
+
+REQUISITOS
+
+— Android 8.0 o superior.
+— Al menos 4 GB de memoria RAM (8 GB recomendado para los modelos más capaces).
+— Espacio de almacenamiento para los modelos: entre 1 GB y 8 GB cada uno, según el que elijas.
+— Conexión a internet solo para descargar modelos por primera vez y para actualizaciones del catálogo.
+
+
+SOBRE EL NOMBRE
+
+Mambí era el combatiente cubano del siglo XIX que luchaba con lo que tenía a mano, dentro de la isla, sin esperar permiso de nadie. Este proyecto recoge ese espíritu: poner la tecnología del momento al alcance del cubano de a pie, sin intermediarios.
+
+Probala. Compartila. Y si te sirve, pasala a quien la necesita.
+
+
+────────────────────────────────────────────────────────────────
+ PALABRAS CLAVE (para tags / ASO)
+────────────────────────────────────────────────────────────────
+
+inteligencia artificial, IA, chat IA, asistente IA, ChatGPT
+alternativa, IA offline, sin internet, IA local, GPT, LLM,
+asistente español, inteligencia artificial en español, Cuba,
+cubano, IA Cuba, privacidad, modelo local, asistente personal,
+PDF IA, traducción IA, programación IA, estudios IA
+
+
+────────────────────────────────────────────────────────────────
+ NOTAS DE PUBLICACIÓN (categoría recomendada)
+────────────────────────────────────────────────────────────────
+
+Categoría principal:    Productividad
+Categoría secundaria:   Herramientas
+Clasificación:          Todos los públicos

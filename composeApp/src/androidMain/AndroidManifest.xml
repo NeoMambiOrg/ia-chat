@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Android 11+: sin esto el sistema oculta el reconocedor de voz y el motor de
+         TextToSpeech a la app (dictado y lectura en voz alta). -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".IaChatApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NeoMambi">
+
+        <activity
+            android:exported="true"
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+                Open `.iacnm` chat exports directly from any file manager, mail
+                client or chat app. We split the matching into two filters
+                because real-world senders fall into two camps:
+
+                Filter A — URI carries the filename in the path.
+                    Files-by-Google, Drive's "Open as", file managers, SAF
+                    pickers, etc. always include `chat.iacnm` somewhere in the
+                    URI path. We catch them by enumerating pathPattern
+                    variants (the four levels are the canonical workaround
+                    for Android's greedy `.*\\.` matching bug on paths with
+                    intermediate dots). MIME wildcard `*/*` since path is the
+                    real signal here. Legacy `.nmiac` patterns kept so old
+                    exports still open.
+
+                Filter B — URI is opaque, only the MIME identifies the file.
+                    WhatsApp / Telegram / Gmail attachments often hand us
+                    `content://provider/12345/blob` with no filename in the
+                    URI but a recognisable zip MIME (since `.iacnm` is now a
+                    ZIP archive). We match these by accepting every common
+                    spelling of "ZIP" plus our private custom MIMEs.
+
+                    We deliberately do NOT add `application/octet-stream` or
+                    `*/*` here — that would make us show up in the chooser
+                    for ANY binary file, which is exactly the trap the
+                    sibling Reports app fell into. The ZIP-family MIMEs are
+                    narrow enough to be honest.
+
+                Validation: [ChatImporter.importBytes] still verifies the
+                envelope's `type` field before importing, so if someone picks
+                IA Chat for a random `.zip`, they see a clear "tipo de archivo
+                no soportado" message instead of garbled data.
+            -->
+
+            <!-- Filter A: filename in URI path -->
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+
+                <data android:pathPattern=".*\\.iacnm" />
+                <data android:pathPattern=".*\\..*\\.iacnm" />
+                <data android:pathPattern=".*\\..*\\..*\\.iacnm" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.iacnm" />
+                <data android:pathPattern=".*\\.nmiac" />
+                <data android:pathPattern=".*\\..*\\.nmiac" />
+                <data android:pathPattern=".*\\..*\\..*\\.nmiac" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.nmiac" />
+            </intent-filter>
+
+            <!--
+                Filter B: opaque URI + binary MIME.
+
+                Includes `application/octet-stream` even though it's a wide
+                net — WhatsApp / Telegram / Gmail re-tag downloads to this
+                generic MIME, hide the filename behind an opaque content://
+                URI, and otherwise leave us no signal to match on. The cost
+                is appearing in the chooser for arbitrary binaries, but
+                [ChatImporter.importBytes] validates the envelope type and
+                rejects anything that isn't ours with a clear error, so the
+                fallout is bounded.
+            -->
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+
+                <data android:mimeType="application/x-iacnm" />
+                <data android:mimeType="application/x-nmiac" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="multipart/x-zip" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+
+            <!--
+                ACTION_SEND uses EXTRA_STREAM for the URI (not the intent's
+                `data` field), so pathPattern can't be applied here. We
+                restrict to our custom MIMEs + zip family to cover the
+                common "Share with…" flow from Gmail/Drive without claiming
+                every binary share.
+            -->
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-iacnm" />
+                <data android:mimeType="application/x-nmiac" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+            Override WorkManager's SystemForegroundService to declare the
+            `dataSync` foreground service type required on Android 14+ when our
+            DownloadWorker calls setForeground() with FOREGROUND_SERVICE_TYPE_DATA_SYNC.
+            tools:node="merge" adds the attribute on top of the entry brought in
+            by androidx.work's manifest.
+        -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+
+        <!--
+            IaChatApplication implements WorkManager Configuration.Provider,
+            so WorkManager initializes on-demand. We must remove the default
+            WorkManagerInitializer that androidx.work merges in via Startup —
+            otherwise WorkManager runs the default config first and ours never
+            takes effect, and lint fails the release build.
+            We only remove that specific meta-data, not the whole
+            InitializationProvider (other libraries may register initializers).
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                tools:node="remove" />
+        </provider>
+
+    </application>
+
+</manifest>

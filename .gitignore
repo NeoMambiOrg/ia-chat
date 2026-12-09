@@ -1,0 +1,62 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# Signing — never commit keystores or passwords. The `.example` template is
+# allowed through so new devs know what shape `keystore.properties` takes.
+keystore.properties
+!keystore.properties.example
+
+# Fastlane: store credentials (local only) and generated artifacts.
+fastlane/.env
+fastlane/.env.*
+!fastlane/.env.example
+fastlane/keys
+fastlane/report.xml
+fastlane/README.md
+fastlane/test_output/
+fastlane/metadata/
+
+.bundle/
+vendor/bundle/
+
+# Certificates and profiles downloaded by fastlane (ios signing)
+*.mobileprovision
+*.cer
+fastlane/store_screenshots/raw/
+
+# Keystores live outside the repo (see keystore.properties.example).
+*.keystore
+*.jks
+
+# Firebase configuration of the store builds (optional, never committed).
+google-services.json
+GoogleService-Info.plist
+
+# Secrets and signing material.
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+service-account*.json
+*-service-account.json

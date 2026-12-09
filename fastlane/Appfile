@@ -1,0 +1,13 @@
+# Store identifiers of the app. Secrets (service account, App Store Connect
+# API key) come from environment variables defined in the gitignored
+# fastlane/.env (see fastlane/.env.example and docs/RELEASING.md).
+
+# ---- iOS / App Store Connect ----
+app_identifier("com.neomambi.iachat")  # iOS bundle ID
+team_id("J9N956RTD9")                  # Apple Developer Team ID
+
+# ---- Android / Google Play ----
+for_platform :android do
+  package_name("com.neomambi.iachat")   # Google Play applicationId
+  json_key_file(ENV["SUPPLY_JSON_KEY"])  # path to the service account JSON
+end

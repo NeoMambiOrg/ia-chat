@@ -1,0 +1,312 @@
+{
+ "libraries": [
+  {
+   "uniqueId": "google-ai-edge/gallery",
+   "name": "Google AI Edge Gallery",
+   "artifactVersion": "ecb57cf (1.0.16) + 1.0.20-1.0.23",
+   "description": "IA Chat is derived in part from this open-source app (Apache License 2.0). Neo Mambí rewrote and modified it; Google does not sponsor or endorse IA Chat.",
+   "website": "https://github.com/google-ai-edge/gallery",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "google-ai-edge/LiteRT-LM",
+   "name": "LiteRT-LM runtime (native libraries)",
+   "artifactVersion": "0.18.1",
+   "description": "On-device language model runtime. Its native libraries include third-party components; their notices are in the notice file.",
+   "website": "https://github.com/google-ai-edge/LiteRT-LM",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ],
+   "noticeFile": "files/licenses/litert_lm_notice.txt",
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "com.google.mediapipe:tasks (native)",
+   "name": "MediaPipe Tasks (native libraries)",
+   "artifactVersion": "1.1.1",
+   "description": "Text embeddings for document search. Third-party notices of its native libraries are in the notice file.",
+   "website": "https://github.com/google-ai-edge/mediapipe",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "noticeFile": "files/licenses/mediapipe_notice.txt",
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "com.tom-roush:pdfbox-android (notice)",
+   "name": "PdfBox-Android: NOTICE, Adobe data and Liberation Sans font",
+   "artifactVersion": "2.0.27.0",
+   "description": "PDF text extraction. Includes Apache PDFBox code, Adobe glyph lists, CMaps and font metrics, and the Liberation Sans font (SIL Open Font License 1.1).",
+   "website": "https://github.com/TomRoush/PdfBox-Android",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "android"
+   ],
+   "noticeFile": "files/licenses/pdfbox_android_notice.txt"
+  },
+  {
+   "uniqueId": "lucide-icons",
+   "name": "Lucide icons (geometry of the app icons)",
+   "artifactVersion": "",
+   "description": "App icons adapted from Lucide.",
+   "website": "https://lucide.dev",
+   "licenses": [
+    "ISC-Lucide"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "uniqueId": "feather-icons",
+   "name": "Feather icons (geometry of the app icons)",
+   "artifactVersion": "",
+   "description": "App icons adapted from Feather.",
+   "website": "https://feathericons.com",
+   "licenses": [
+    "MIT-Feather"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "uniqueId": "sqlite",
+   "name": "SQLite (inside androidx.sqlite:sqlite-bundled)",
+   "artifactVersion": "",
+   "description": "Embedded database engine.",
+   "website": "https://www.sqlite.org",
+   "licenses": [
+    "blessing-SQLite"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "uniqueId": "skia",
+   "name": "Skia (inside org.jetbrains.skiko, iOS)",
+   "artifactVersion": "",
+   "description": "2D graphics library used by Compose on iOS.",
+   "website": "https://skia.org",
+   "licenses": [
+    "BSD-3-Clause-Skia"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:LiteRT-LM",
+   "name": "LiteRT-LM (Swift package)",
+   "artifactVersion": "0.18.1",
+   "description": "",
+   "website": "https://github.com/google-ai-edge/LiteRT-LM",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "noticeFile": "files/licenses/litert_lm_notice.txt",
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:firebase-ios-sdk",
+   "name": "Firebase Apple SDK (Core, Analytics, Crashlytics, Installations)",
+   "artifactVersion": "12.19.2",
+   "description": "",
+   "website": "https://github.com/firebase/firebase-ios-sdk",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:GoogleAppMeasurement",
+   "name": "GoogleAppMeasurement",
+   "artifactVersion": "12.19.2",
+   "description": "Binary distributed by Google; use of Google Analytics is also subject to Google's terms.",
+   "website": "https://github.com/google/GoogleAppMeasurement",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:google-ads-on-device-conversion-ios-sdk",
+   "name": "GoogleAdsOnDeviceConversion",
+   "artifactVersion": "3.7.0",
+   "description": "Pulled in by Firebase Analytics.",
+   "website": "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:GoogleDataTransport",
+   "name": "GoogleDataTransport",
+   "artifactVersion": "10.1.1",
+   "description": "",
+   "website": "https://github.com/google/GoogleDataTransport",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:GoogleUtilities",
+   "name": "GoogleUtilities",
+   "artifactVersion": "8.1.5",
+   "description": "",
+   "website": "https://github.com/google/GoogleUtilities",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:interop-ios-for-google-sdks",
+   "name": "Interop for Google SDKs",
+   "artifactVersion": "101.0.0",
+   "description": "",
+   "website": "https://github.com/google/interop-ios-for-google-sdks",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:promises",
+   "name": "Promises",
+   "artifactVersion": "2.4.1",
+   "description": "",
+   "website": "https://github.com/google/promises",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "ios"
+   ],
+   "organization": {
+    "name": "Google LLC"
+   }
+  },
+  {
+   "uniqueId": "spm:nanopb",
+   "name": "nanopb",
+   "artifactVersion": "2.30910.1",
+   "description": "",
+   "website": "https://github.com/firebase/nanopb",
+   "licenses": [
+    "Zlib-nanopb"
+   ],
+   "platforms": [
+    "ios"
+   ]
+  }
+ ],
+ "licenses": {
+  "Apache-2.0": {
+   "name": "Apache License 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "content": "Apache License\nVersion 2.0, January 2004\nhttp://www.apache.org/licenses/\n\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n1. Definitions.\n\n\"License\" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\n\n\"Licensor\" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.\n\n\"Legal Entity\" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, \"control\" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.\n\n\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License.\n\n\"Source\" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.\n\n\"Object\" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.\n\n\"Work\" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).\n\n\"Derivative Works\" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.\n\n\"Contribution\" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, \"submitted\" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as \"Not a Contribution.\"\n\n\"Contributor\" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.\n\n2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.\n\n3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.\n\n4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:\n\n     (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and\n\n     (b) You must cause any modified files to carry prominent notices stating that You changed the files; and\n\n     (c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and\n\n     (d) If the Work includes a \"NOTICE\" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.\n\n     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.\n\n5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.\n\n6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.\n\n7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.\n\n8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.\n\n9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.\n\nEND OF TERMS AND CONDITIONS\n\nAPPENDIX: How to apply the Apache License to your work.\n\nTo apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets \"[]\" replaced with your own identifying information. (Don't include the brackets!)  The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same \"printed page\" as the copyright notice for easier identification within third-party archives.\n\nCopyright [yyyy] [name of copyright owner]\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\nhttp://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License."
+  },
+  "ISC-Lucide": {
+   "name": "ISC License (Lucide)",
+   "url": "https://lucide.dev/license",
+   "content": "ISC License\n\nCopyright (c) 2026 Lucide Icons and Contributors\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted, provided that the above\ncopyright notice and this permission notice appear in all copies.\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES\nWITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF\nMERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR\nANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES\nWHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN\nACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF\nOR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
+  },
+  "MIT-Feather": {
+   "name": "MIT License (Feather)",
+   "url": "https://github.com/feathericons/feather/blob/main/LICENSE",
+   "content": "The MIT License (MIT)\n\nCopyright (c) 2013-present Cole Bemis\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  },
+  "Zlib-nanopb": {
+   "name": "zlib License (nanopb)",
+   "url": "https://github.com/firebase/nanopb/blob/master/LICENSE.txt",
+   "content": "Copyright (c) 2011 Petteri Aimonen <jpa at nanopb.mail.kapsi.fi>\n\nThis software is provided 'as-is', without any express or \nimplied warranty. In no event will the authors be held liable \nfor any damages arising from the use of this software.\n\nPermission is granted to anyone to use this software for any \npurpose, including commercial applications, and to alter it and \nredistribute it freely, subject to the following restrictions:\n\n1. The origin of this software must not be misrepresented; you \n   must not claim that you wrote the original software. If you use \n   this software in a product, an acknowledgment in the product \n   documentation would be appreciated but is not required.\n\n2. Altered source versions must be plainly marked as such, and \n   must not be misrepresented as being the original software.\n\n3. This notice may not be removed or altered from any source \n   distribution."
+  },
+  "BSD-3-Clause-Skia": {
+   "name": "BSD 3-Clause License (Skia)",
+   "url": "https://skia.googlesource.com/skia/+/main/LICENSE",
+   "content": "Copyright (c) 2011 Google Inc. All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are\nmet:\n\n  * Redistributions of source code must retain the above copyright\n    notice, this list of conditions and the following disclaimer.\n\n  * Redistributions in binary form must reproduce the above copyright\n    notice, this list of conditions and the following disclaimer in\n    the documentation and/or other materials provided with the\n    distribution.\n\n  * Neither the name of the copyright holder nor the names of its\n    contributors may be used to endorse or promote products derived\n    from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nOWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+  },
+  "blessing-SQLite": {
+   "name": "Public domain (SQLite)",
+   "url": "https://www.sqlite.org/copyright.html",
+   "content": "The author disclaims copyright to this source code. In place of a legal notice, here is a blessing:\n\n    May you do good and not evil.\n    May you find forgiveness for yourself and forgive others.\n    May you share freely, never taking more than you give.\n\nSQLite is in the public domain; see https://www.sqlite.org/copyright.html"
+  },
+  "5730cfc0b0dbab8ff7dd4e65f19a3296": {
+   "name": "Bouncy Castle Licence",
+   "url": "https://www.bouncycastle.org/licence.html",
+   "content": "Copyright (c) 2000-2021 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software \nand associated documentation files (the \"Software\"), to deal in the Software without restriction, \nincluding without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, \nand/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\nThe above copyright notice and this permission notice shall be included in all copies or substantial\nportions of the Software.\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,\nINCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR\nPURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR\nOTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE."
+  },
+  "da5e524a4235731b9b96281090f5f82d": {
+   "name": "GNU General Public License, version 2, with the Classpath Exception",
+   "url": "https://openjdk.org/legal/gplv2+ce.html",
+   "content": "org.checkerframework:checker-compat-qual is offered under the GPL-2.0 with the Classpath Exception or under the MIT License. It is used here under the MIT License; the MIT text is listed with that library.\n\nFull GPL-2.0 with Classpath Exception text: https://openjdk.org/legal/gplv2+ce.html"
+  }
+ }
+}

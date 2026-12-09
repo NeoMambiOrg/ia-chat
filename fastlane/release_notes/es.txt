@@ -1,0 +1,3 @@
+- IA Chat ahora es software libre: su código es público en GitHub con licencia Apache 2.0.
+- El motor de IA en el teléfono es ahora una biblioteca abierta aparte, Freedom Offline AI SDK.
+- Correcciones y mejoras de estabilidad.

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDisplayName</key>
+	<string>IA Chat</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>IA Chat usa el micrófono para grabar mensajes de voz que el modelo procesa en tu dispositivo.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>IA Chat usa la cámara para tomar fotos que el modelo analiza en tu dispositivo.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>IA Chat convierte tu voz en texto en tu dispositivo para escribir mensajes.</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UISupportsDocumentBrowser</key>
+	<false/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Conversación de IA Chat</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.neomambi.iachat.iacnm</string>
+				<string>com.neomambi.iachat.nmiac</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.neomambi.iachat.iacnm</string>
+			<key>UTTypeDescription</key>
+			<string>Conversación de IA Chat</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>iacnm</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/x-iacnm</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.neomambi.iachat.nmiac</string>
+			<key>UTTypeDescription</key>
+			<string>Conversación de IA Chat</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.zip-archive</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>nmiac</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/x-nmiac</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

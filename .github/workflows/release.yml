@@ -1,0 +1,57 @@
+name: Release
+
+# Push a tag such as v1.4.0 (matching versionName in composeApp/build.gradle.kts)
+# on the commit the store builds were made from. This creates the GitHub
+# release with the notes from CHANGELOG.md and an unsigned debug APK for
+# testing. Store builds are signed and uploaded by the maintainers with
+# fastlane (docs/RELEASING.md).
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches versionName
+        run: |
+          version="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' composeApp/build.gradle.kts | head -1)"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match versionName ${version}" >&2
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and build
+        run: ./gradlew --stacktrace :composeApp:testDebugUnitTest :composeApp:assembleDebug
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="${VERSION}" '
+            $0 ~ "^## \\[" v "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md || echo "See CHANGELOG.md." > release-notes.md
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp composeApp/build/outputs/apk/debug/composeApp-debug.apk "ia-chat-${VERSION}-debug.apk"
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "IA Chat ${VERSION}" \
+            --notes-file release-notes.md \
+            "ia-chat-${VERSION}-debug.apk"

@@ -1,0 +1,32 @@
+IA Chat
+Copyright 2025-2026 Neo Mambi, LLC
+
+IA Chat is free software, licensed under the Apache License, Version 2.0.
+Source code: https://github.com/NeoMambiOrg/ia-chat
+
+It uses the Freedom Offline AI SDK (https://github.com/NeoMambiOrg/freedom-offline-ai),
+also by Neo Mambi, LLC under the Apache License, Version 2.0.
+
+This app includes software derived from Google AI Edge Gallery
+(https://github.com/google-ai-edge/gallery), Copyright 2025-2026 Google LLC,
+licensed under the Apache License, Version 2.0 (full text in this list, under
+"Google AI Edge Gallery").
+
+Upstream revisions used: google-ai-edge/gallery commit
+ecb57cfd0f6d9e57038932f5f60fea3ac8bee1e4 (first released in tag 1.0.16), and
+behaviour and fixes from tags 1.0.20 to 1.0.23.
+
+Changes: Neo Mambí rewrote the application for Kotlin Multiplatform (Android
+and iOS), with its own interface, model catalogue, storage, document search,
+voice and analytics.
+
+"Google", "AI Edge Gallery", "LiteRT", "LiteRT-LM" and "Gemma" are names or
+trademarks of Google LLC, used here only to identify the origin of the
+software. Google LLC does not sponsor, endorse or support this app.
+
+Language models that you download are not part of this app; they keep the
+licences and terms published on each model's page at huggingface.co.
+
+The libraries below are distributed with the app under their own licences.
+Software provided "AS IS", without warranties or conditions of any kind; see
+each licence for details.
