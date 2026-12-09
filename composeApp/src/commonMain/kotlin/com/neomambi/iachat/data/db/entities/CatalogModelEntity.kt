@@ -3,6 +3,7 @@
 
 package com.neomambi.iachat.data.db.entities
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -40,4 +41,9 @@ data class CatalogModelEntity(
     val bestForTaskTypesJson: String,
     /** Wall-clock ms when this row was last upserted from a manifest sync. */
     val lastSyncedAt: Long,
+    // Delivery (schema v7): checksum, Neo Mambí's direct URL and the CAVS hub location.
+    @ColumnInfo(defaultValue = "NULL") val sha256: String? = null,
+    @ColumnInfo(defaultValue = "NULL") val directUrl: String? = null,
+    /** JSON-encoded [com.neomambi.iachat.data.remote.dto.CatalogCavsDto]. */
+    @ColumnInfo(defaultValue = "NULL") val cavsJson: String? = null,
 )

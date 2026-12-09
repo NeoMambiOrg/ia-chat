@@ -60,4 +60,5 @@ GoogleService-Info.plist
 *.provisionprofile
 service-account*.json
 *-service-account.json
+iosApp/Packages/OfflineAiCavs/OfflineAiCavsFFI.xcframework/
 !fastlane/.env.example

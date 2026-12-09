@@ -14,6 +14,14 @@ interface Platform {
      * write downloads inside their own container (visible in the Files app).
      */
     val supportsCustomModelsDir: Boolean get() = true
+
+    /**
+     * Debug builds only: a catalogue to use instead of the backend's, for
+     * testing model delivery against a local hub. Android reads
+     * `<external files dir>/catalog_override.json` (`adb push` it there), iOS
+     * `<Documents>/catalog_override.json`; release builds always return null.
+     */
+    fun debugCatalogOverride(): String? = null
 }
 
 expect fun getPlatform(): Platform

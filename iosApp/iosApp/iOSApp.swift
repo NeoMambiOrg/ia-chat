@@ -14,6 +14,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         // The bridges must be in place before any Kotlin code runs: Koin is
         // started here, ahead of the first Compose frame.
         BackgroundDownloadBridge.shared.activate()
+        // Models come from the CAVS DB hub when possible (see CavsDeliveryBridge).
+        CavsDeliveries.shared.install(delivery: CavsDeliveryBridge())
         IosApp.shared.start(
             llmBridge: LiteRtLlmBridge(),
             downloadBridge: BackgroundDownloadBridge.shared,

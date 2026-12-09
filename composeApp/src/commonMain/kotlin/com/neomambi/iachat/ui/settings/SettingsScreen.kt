@@ -235,6 +235,31 @@ private fun SettingsContent(
             ThemeSegmented(current = state.themeMode, onChange = onThemeChange)
         }
 
+        SettingsSection(title = "Origen de los modelos") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Los modelos se descargan del servidor de modelos de Neo Mambí en formato CAVS DB: " +
+                        "llegan en bloques verificados uno a uno, la descarga sigue donde se cortó y " +
+                        "en una actualización solo baja lo que cambió.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    "Si el servidor no responde, la app descarga el archivo completo desde el almacenamiento " +
+                        "de Neo Mambí y, como último recurso, desde Hugging Face. En todos los casos el archivo " +
+                        "se comprueba con su huella SHA-256 antes de usarlo.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LegalLinkRow(
+                    title = "Cómo funciona",
+                    subtitle = "Documentación pública del servidor de modelos",
+                    onClick = {
+                        uriHandler.openUri("https://github.com/NeoMambiOrg/freedom-offline-ai/blob/main/docs/MODEL_HUB_API.md")
+                    },
+                )
+            }
+        }
+
         SettingsSection(title = "Legal") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 LegalLinkRow(
@@ -325,6 +350,7 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
         "Parámetros por defecto del modelo" -> com.neomambi.iachat.ui.icons.NmIcons.Tune to com.neomambi.iachat.ui.icons.IconTone.Blue
         "Respuestas" -> com.neomambi.iachat.ui.icons.NmIcons.Sparkles to com.neomambi.iachat.ui.icons.IconTone.Purple
         "Apariencia" -> com.neomambi.iachat.ui.icons.NmIcons.Moon to com.neomambi.iachat.ui.icons.IconTone.Indigo
+        "Origen de los modelos" -> com.neomambi.iachat.ui.icons.NmIcons.Folder to com.neomambi.iachat.ui.icons.IconTone.Teal
         else -> com.neomambi.iachat.ui.icons.NmIcons.Shield to com.neomambi.iachat.ui.icons.IconTone.Slate
     }
     Column {

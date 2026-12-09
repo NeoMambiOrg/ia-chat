@@ -12,6 +12,8 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.isSuccess
+import com.neomambi.iachat.getPlatform
+import kotlinx.serialization.json.Json
 
 /**
  * Fetches the canonical catalog from the Neo Mambí backend. Lives next to but
@@ -29,6 +31,7 @@ class RemoteCatalogApi(
     private val httpClient: HttpClient,
 ) {
     suspend fun fetch(): Result<ModelManifestDto> = runCatching {
+        getPlatform().debugCatalogOverride()?.let { return@runCatching overrideJson.decodeFromString(ModelManifestDto.serializer(), it) }
         val response: HttpResponse = httpClient.get(ENDPOINT) {
             accept(ContentType.Application.Json)
         }
@@ -42,6 +45,8 @@ class RemoteCatalogApi(
     }
 
     private companion object {
+        val overrideJson = Json { ignoreUnknownKeys = true }
+
         // v=2 is the catalog for the LiteRT-LM 0.18 runtime. Its model files
         // carry chat templates the old runtime can't read, and the old files
         // crash on the new one, so each app version asks for its own.

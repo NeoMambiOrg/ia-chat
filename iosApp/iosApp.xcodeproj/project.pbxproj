@@ -11,6 +11,7 @@
 		6035A8134133B2C12A97BE13 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = E442EE525382B4CF09FCDF48 /* FirebaseCrashlytics */; };
 		749E8D903F34B7E8DEFB3C4E /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A0F8AAE09862EBD6BB0DF2D4 /* FirebaseAnalytics */; };
 		D6DFBA14A682B27925FFC716 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4F511AAC88B11366BF690DCF /* FirebaseCore */; };
+		C4A5F0010000000000000001 /* OfflineAiCavs in Frameworks */ = {isa = PBXBuildFile; productRef = C4A5F0010000000000000002 /* OfflineAiCavs */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +56,7 @@
 				D6DFBA14A682B27925FFC716 /* FirebaseCore in Frameworks */,
 				749E8D903F34B7E8DEFB3C4E /* FirebaseAnalytics in Frameworks */,
 				6035A8134133B2C12A97BE13 /* FirebaseCrashlytics in Frameworks */,
+				C4A5F0010000000000000001 /* OfflineAiCavs in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,6 +105,7 @@
 				4F511AAC88B11366BF690DCF /* FirebaseCore */,
 				A0F8AAE09862EBD6BB0DF2D4 /* FirebaseAnalytics */,
 				E442EE525382B4CF09FCDF48 /* FirebaseCrashlytics */,
+				C4A5F0010000000000000002 /* OfflineAiCavs */,
 			);
 			productName = iosApp;
 			productReference = 7F9328C0166324AA31CE9980 /* NeoMambiIAChat.app */;
@@ -135,6 +138,7 @@
 			packageReferences = (
 				F859CA5648CA37218A396BCB /* XCRemoteSwiftPackageReference "LiteRT-LM" */,
 				B1CC78949F5DB52E25A519F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C4A5F0010000000000000003 /* XCLocalSwiftPackageReference "Packages/OfflineAiCavs" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 24255BFD5C05FD455A996392 /* Products */;
@@ -393,6 +397,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		C4A5F0010000000000000003 /* XCLocalSwiftPackageReference "Packages/OfflineAiCavs" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OfflineAiCavs;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		B1CC78949F5DB52E25A519F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -432,6 +443,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B1CC78949F5DB52E25A519F2 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCrashlytics;
+		};
+		C4A5F0010000000000000002 /* OfflineAiCavs */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OfflineAiCavs;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

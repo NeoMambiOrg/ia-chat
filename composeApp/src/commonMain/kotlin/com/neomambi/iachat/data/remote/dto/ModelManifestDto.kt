@@ -44,6 +44,27 @@ data class CatalogModelDto(
     val taskTypes: List<String> = emptyList(),
     @SerialName("bestForTaskTypes")
     val bestForTaskTypes: List<String> = emptyList(),
+    /** Lower-case hex SHA-256 of the model file. Absent in older catalogues. */
+    @SerialName("sha256")
+    val sha256: String? = null,
+    /** The same file on Neo Mambí's own storage (HTTPS, Range-capable). */
+    @SerialName("directUrl")
+    val directUrl: String? = null,
+    /** Where the model is in the CAVS DB model hub. */
+    @SerialName("cavs")
+    val cavs: CatalogCavsDto? = null,
+)
+
+@Serializable
+data class CatalogCavsDto(
+    @SerialName("hub")
+    val hub: String,
+    @SerialName("namespace")
+    val namespace: String,
+    @SerialName("key")
+    val key: String,
+    @SerialName("version")
+    val version: Long? = null,
 )
 
 @Serializable
@@ -90,6 +111,11 @@ data class ModelDto(
     val description: String? = null,
     @SerialName("license")
     val license: String? = null,
+    @SerialName("cavs")
+    val cavs: CatalogCavsDto? = null,
+    /** HTTPS URLs of the same file tried after [url], in order. */
+    @SerialName("mirrors")
+    val mirrors: List<String> = emptyList(),
 )
 
 @Serializable
@@ -110,7 +136,12 @@ data class SamplerDto(
 fun CatalogModelDto.toDownloadDto(): ModelDto {
     val derivedId = "${modelId.replace('/', '_').replace(' ', '_')}__${modelFile.substringBeforeLast('.')}"
     val ref = commitHash?.takeIf { it.isNotBlank() } ?: "main"
-    val url = "https://huggingface.co/${modelId}/resolve/${ref}/${modelFile}"
+    val huggingFaceUrl = "https://huggingface.co/${modelId}/resolve/${ref}/${modelFile}"
+    // Neo Mambí's own copy first (and the CAVS hub before both, when the app
+    // has the CAVS client); Hugging Face stays as the last resort.
+    val direct = directUrl?.trim()?.takeIf { it.startsWith("https://") }
+    val url = direct ?: huggingFaceUrl
+    val mirrors = if (direct != null) listOf(huggingFaceUrl) else emptyList()
     // Prefer CPU when the catalog lists both accelerators: GPU is faster but
     // LiteRT's CL/GL accelerator crashes natively on some devices (no way to
     // recover — the JVM dies inside libLiteRtClGlAccelerator.so). The user
@@ -132,7 +163,7 @@ fun CatalogModelDto.toDownloadDto(): ModelDto {
         fileName = modelFile,
         url = url,
         sizeBytes = sizeInBytes,
-        sha256 = null,
+        sha256 = sha256?.trim()?.lowercase()?.takeIf { it.length == 64 },
         backend = backend,
         maxNumTokens = defaultConfig.maxTokens.takeIf { it > 0 } ?: 4096,
         supportImage = llmSupportImage,
@@ -144,6 +175,8 @@ fun CatalogModelDto.toDownloadDto(): ModelDto {
         ),
         description = description?.let { stripMarkdownLinks(it) },
         license = null,
+        cavs = cavs,
+        mirrors = mirrors,
     )
 }
 

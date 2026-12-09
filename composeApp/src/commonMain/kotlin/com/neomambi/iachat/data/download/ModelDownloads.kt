@@ -3,6 +3,7 @@
 
 package com.neomambi.iachat.data.download
 
+import com.neomambi.freedom.offlineai.download.CavsSource
 import com.neomambi.freedom.offlineai.download.DownloadEvent
 import com.neomambi.freedom.offlineai.download.DownloadEventListener
 import com.neomambi.freedom.offlineai.download.DownloadedModelStore
@@ -35,6 +36,8 @@ fun ModelDto.toDownloadRequest(serverUrl: String): ModelDownloadRequest = ModelD
     supportAudio = supportAudio,
     description = description,
     license = license,
+    cavs = cavs?.let { CavsSource(hub = it.hub, namespace = it.namespace, key = it.key, version = it.version) },
+    mirrors = mirrors.map { DownloadedModels.resolveUrl(serverUrl, it) },
 )
 
 /** Registers finished downloads in the app database. */

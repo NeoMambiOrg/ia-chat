@@ -265,6 +265,23 @@
    "platforms": [
     "ios"
    ]
+  },
+  {
+   "uniqueId": "com.neomambi.freedom:offline-ai-cavs",
+   "name": "Freedom Offline AI — CAVS DB delivery",
+   "artifactVersion": "0.2.0",
+   "description": "Pulls models from Neo Mambí's model hub in CAVS DB format: verified chunks, resumable downloads. Prebuilt native library built on CAVS DB (Apache License 2.0); its source is not public. Uses JNA on Android (Apache License 2.0 / LGPL-2.1).",
+   "website": "https://github.com/NeoMambiOrg/freedom-offline-ai/blob/main/docs/MODEL_DELIVERY.md",
+   "licenses": [
+    "Apache-2.0"
+   ],
+   "platforms": [
+    "android",
+    "ios"
+   ],
+   "organization": {
+    "name": "Neo Mambi, LLC"
+   }
   }
  ],
  "licenses": {

@@ -32,13 +32,36 @@ interface is in Spanish.
 
 Prompts, answers, documents, images and audio are processed and stored on the
 device only. Network access is used for the model catalogue
-(`api.neomambi.com`) and model downloads (Hugging Face).
+(`api.neomambi.com`) and model downloads (see [Where models come from](#where-models-come-from)).
 
 Builds from this repository contain **no analytics**. The official store
 builds add Firebase Analytics and Crashlytics configuration files, which are
 not in the repository; they send usage events (screens, model downloads,
 errors) and crash reports, never the content of conversations. See
 [Firebase is optional](#firebase-is-optional).
+
+## Where models come from
+
+Models are downloaded, in this order, from:
+
+1. **Neo Mambí's model hub** (`https://models.neomambi.com`), in
+   [CAVS DB](https://github.com/NeoMambiOrg/freedom-offline-ai/blob/main/docs/MODEL_DELIVERY.md)
+   format: the file arrives as content-defined chunks, each verified as it
+   arrives; a download that is cut (network, app closed) continues where it
+   stopped, and an update of a model only transfers the chunks that changed.
+2. **Neo Mambí's direct copy** of the same file over HTTPS (Cloudflare R2,
+   resumable), if the hub does not answer.
+3. **Hugging Face**, the original source, as a last resort.
+
+Whatever the route, the file must match the SHA-256 listed in the app's
+catalogue before it is used. The hub and the direct copy are public and need no
+key: [how to use them](https://github.com/NeoMambiOrg/freedom-offline-ai/blob/main/docs/MODEL_HUB_API.md).
+
+The CAVS client is the optional artifact `com.neomambi.freedom:offline-ai-cavs`
+(Android) and the `OfflineAiCavs` Swift package in
+`iosApp/Packages/OfflineAiCavs` (iOS): a prebuilt native library under the
+Apache License 2.0 whose source is not public. Remove them and the app
+downloads every model over HTTPS, with no other change.
 
 ## Building
 
@@ -96,6 +119,10 @@ To make it the default, including for Xcode builds, put
 `freedomOfflineAi.local=true` in `~/.gradle/gradle.properties` (it is a Gradle
 property; `local.properties` is not read for it). To test a locally published SDK
 instead, pass `-PfreedomOfflineAi.repoUrl=file:///path/to/freedom-offline-ai/offline-ai/build/maven`.
+
+On iOS, `iosApp/Packages/OfflineAiCavs` downloads `OfflineAiCavsFFI.xcframework`
+from the SDK's release. To use a local build, put `OfflineAiCavsFFI.xcframework`
+next to its `Package.swift`.
 
 ### Firebase is optional
 
